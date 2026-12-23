@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>InteractUp: you’re on</title>
+<meta name="description" content="Step onto a stage in front of 6,000 people and take the mic. InteractUp is India’s youth community for public speaking, live projects and leadership.">
+<meta name="theme-color" content="#0c0305">
+<meta property="og:type" content="website">
+<meta property="og:title" content="You’re on. 6,000 people are listening.">
+<meta property="og:description" content="Take the mic for 30 seconds and leave with a poster of your own voice.">
+<meta property="og:image" content="https://anubrr21.github.io/interactup-youre-on/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NGO","name":"InteractUp","url":"https://interactup.in/","areaServed":"IN","sameAs":["https://www.linkedin.com/company/interactup/","https://www.instagram.com/interactup/"]}</script>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<a class="skip" href="#on">Skip to what’s on</a>
+
+<header id="top">
+  <a class="logo" href="#top" aria-label="InteractUp, back to the stage">
+    <svg viewBox="0 0 44 40" aria-hidden="true"><path d="M17 3C8.7 3 2 8.2 2 14.8c0 3.7 2.2 7 5.5 9.1L6.300 30l6.300-3.900c1.400.3 2.900.5 4.400.5 8.300 0 15-5.200 15-11.800S25.300 3 17 3z" fill="currentColor"/><path d="M35 13.500c4.200 1.800 7 5.200 7 9.100 0 3.200-1.900 6-4.800 7.900l1.200 5.500-5.700-3.500c-1.200.3-2.500.4-3.800.4-4.200 0-7.900-1.500-10.200-3.800" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"/><g fill="var(--logo-dot)"><circle cx="11" cy="15" r="2"/><circle cx="17" cy="15" r="2"/><circle cx="23" cy="15" r="2"/></g></svg>
+    <span>InteractUp</span>
+  </a>
+  <nav aria-label="Main"><a href="#on">What’s on</a><a href="#/delhi">Delhi trip</a><a href="#/green">The team</a><a href="#/box">Join</a></nav>
+  <button class="btn planbtn small" data-plan>Floor plan</button>
+  <button class="btn ink small" data-open-booth>Take the mic</button>
+</header>
+
+<main>
+<div id="flight">
+<section id="stage">
+  <canvas id="crowd" role="img" aria-label="An audience of 6,000 people seen from the stage. They follow your cursor and react to your voice."></canvas>
+  <div class="hero">
+    <h1><span class="react">You’re on.</span></h1>
+    <p>6,000 people are listening, one for every InteractUp member. This is the stage you’ve been avoiding. Say something.</p>
+    <div class="row">
+      <button class="btn ink" id="hero-mic" data-open-booth>Take the mic for 30 seconds</button>
+      <a class="btn line" href="#seat">Look around first</a>
+    </div>
+  </div>
+
+  <dialog id="booth" aria-label="Take the mic" data-step="pick">
+    <button id="b-close" class="btn ghost small">Leave the stage</button>
+    <div data-in="pick" class="panel">
+      <fieldset class="modes"><legend>Choose a round</legend>
+        <input type="radio" name="mode" id="m-extempore" value="extempore" checked><label for="m-extempore">Extempore <small>30s</small></label>
+        <input type="radio" name="mode" id="m-turncoat" value="turncoat"><label for="m-turncoat">Turncoat <small>40s</small></label>
+        <input type="radio" name="mode" id="m-jam" value="jam"><label for="m-jam">Just a minute <small>60s</small></label>
+      </fieldset>
+      <p id="b-line"></p>
+      <h2 id="b-topic" class="topic"></h2>
+      <div class="row">
+        <button id="b-start" class="btn sun" data-focus>Start speaking</button>
+        <button id="b-shuffle" class="btn ghost">Another topic</button>
+      </div>
+      <p id="b-error" class="error" role="alert" hidden></p>
+      <label class="check"><input type="checkbox" id="b-tr"> Show a live transcript, using my browser’s speech service</label>
+      <p class="fine">Your voice is never uploaded to us or saved. No mic? <button id="b-demo" class="link">Watch a sample voice instead</button></p>
+    </div>
+    <div data-in="count" class="panel"><p>Breathe in.</p><div id="b-count">3</div></div>
+    <div data-in="speak" class="panel speak">
+      <p id="b-side"></p>
+      <h2 id="b-now" class="topic react"></h2>
+      <p class="tally"><strong id="b-won">0</strong> of 6,000 won over</p>
+      <p id="b-cap"></p>
+      <div class="timer"><div id="b-bar"></div></div>
+      <p class="fine"><span id="b-left">30</span> seconds left. <button id="b-early" class="link" data-focus>Start over</button></p>
+    </div>
+    <div data-in="done" class="done">
+      <canvas id="b-poster" width="1080" height="1350" role="img" aria-label="A poster drawn from the sound of your voice"></canvas>
+      <div>
+        <h2 id="b-good"></h2>
+        <p id="b-next"></p>
+        <div id="b-stats"></div>
+        <audio id="b-play" controls hidden></audio>
+        <label class="field">Name on your poster <input id="b-name" maxlength="24" autocomplete="given-name" placeholder="Optional"></label>
+        <div class="row">
+          <button id="b-save" class="btn sun" data-focus>Save my poster</button>
+          <button id="b-share" class="btn ghost">Share it</button>
+          <button id="b-again" class="btn ghost">Go again</button>
+        </div>
+        <p class="fine">Ready for real people? <a href="https://forms.gle/SZy3e6jAoV2F4b1NA" target="_blank" rel="noopener">Join a fluency batch of four</a></p>
+      </div>
+    </div>
+    <label class="check mute"><input type="checkbox" id="b-mute"> Mute applause</label>
+    <div id="b-live" class="sr" aria-live="assertive"></div>
+  </dialog>
+  <p class="motto" aria-hidden="true">You don’t have to be great to start, but you have to start to be great.</p>
+</section>
+</div>
+
+<section id="on" class="band red">
+  <h2>On this season</h2>
+  <p class="lead">National competitions, open to students and young professionals. Entries go through Unstop, where you’ll find the current dates.</p>
+  <ul id="lineup"></ul>
+</section>
+
+<section id="seat" class="band pink">
+  <div class="split">
+    <div>
+      <h2>Find your seat</h2>
+      <p class="lead">InteractUp runs 13 communities. Tell us what you’re here for and we’ll show you where to sit.</p>
+      <div class="wants" role="group" aria-label="I want to"><span>I want to</span><div id="wants"></div></div>
+      <div id="ticket" aria-live="polite"></div>
+    </div>
+    <div class="map">
+      <svg id="map" viewBox="0 0 640 520" aria-hidden="true"></svg>
+      <ol id="seatlist"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="band night" id="ladder">
+  <div class="split">
+    <div>
+      <h2>Losing doesn’t send you back</h2>
+      <p class="lead">Every win moves you up a step and earns a certificate with an ID that employers can verify. Lose a round and you wait on your step until the next win.</p>
+      <div class="row"><button class="btn sun" id="win">Win a round</button><button class="btn ghost" id="lose">Lose a round</button></div>
+      <p id="rung" aria-live="polite">You’re at the foot of the stairs. Win a round to step up.</p>
+    </div>
+    <div id="stairs" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="band sunny" id="past">
+  <h2>They’ve taken the mic too</h2>
+  <p class="lead">Real posters from InteractUp talks, battles and meetups. Drag along the wall, or open one to read it.</p>
+  <div id="wall" tabindex="0" role="group" aria-label="Past event posters, scrolls sideways"></div>
+</section>
+<dialog id="zoom" aria-label="Event poster"><button class="btn ink small" autofocus>Close</button><img alt=""></dialog>
+
+<section id="hire" class="band teal">
+  <h2>Bring InteractUp to your place</h2>
+  <p class="lead">Tell us what you need. We’ll write the first message, and you send it to the team on WhatsApp.</p>
+  <div class="split compose">
+    <form id="brief">
+      <fieldset class="tabs"><legend class="sr">I represent</legend>
+        <input type="radio" name="who" id="w-college" value="college" checked><label for="w-college">A college</label>
+        <input type="radio" name="who" id="w-company" value="company"><label for="w-company">A company</label>
+        <input type="radio" name="who" id="w-community" value="community"><label for="w-community">A community</label>
+      </fieldset>
+      <label class="field"><span id="org-l">College name</span><input id="org" maxlength="80" autocomplete="organization"></label>
+      <fieldset class="chips"><legend id="need-l">We’d like</legend><div id="needs"></div></fieldset>
+      <div id="est">
+        <label class="field">Students <output id="o-s">60</output><input type="range" id="r-s" min="20" max="200" step="5" value="60"></label>
+        <label class="field">Days in New Delhi <output id="o-d">3</output><input type="range" id="r-d" min="2" max="7" value="3"></label>
+        <p class="price">From <strong id="price"></strong></p>
+        <p class="fine">Based on InteractUp’s published starting rate of ₹3,000 per student per day. The team confirms the final quote.</p>
+      </div>
+    </form>
+    <div class="chat">
+      <p id="msg" aria-live="polite"></p>
+      <a class="btn sun" id="send" target="_blank" rel="noopener">Open in WhatsApp</a>
+    </div>
+  </div>
+  <dl class="facts"><div><dt>6,000+</dt><dd>members</dd></div><div><dt>45+</dt><dd>campuses</dd></div><div><dt>120+</dt><dd>speaking and debate showcases</dd></div></dl>
+</section>
+
+<section id="crew" class="castcall">
+  <div><h2>Real people run this</h2><p class="lead">Students and alumni on the national core committee, ready to meet you.</p><a class="btn ink" href="#/green">Meet the cast</a></div>
+  <div class="line-up" aria-hidden="true"><img src="./team/nayna.webp" alt="" loading="lazy"><img src="./team/farahan.webp" alt="" loading="lazy"><img src="./team/megha.webp" alt="" loading="lazy"><img src="./team/deven.webp" alt="" loading="lazy"><img src="./team/vedika.webp" alt="" loading="lazy"></div>
+</section>
+<section class="band plain" id="faq-s"><div class="split"><h2>Before you go on</h2><div id="faq"></div></div></section>
+</main>
+<article id="room" hidden></article>
+
+<div id="curtain" aria-hidden="true"><i></i><i></i></div>
+<dialog id="plan" aria-label="Floor plan">
+  <div class="top"><h2>Where to?</h2><button class="x btn ink small">Close</button></div>
+  <form><label class="sr" for="ask">Ask the usher</label><input id="ask" maxlength="80" autocomplete="off" placeholder="Ask the usher: “I want to verify a certificate”"><button type="button" id="hear" class="btn line">Say it</button><button class="btn ink">Go</button></form>
+  <p id="usher" role="status">Say it or type it, or pick a room.</p>
+  <div class="floor"></div>
+</dialog>
+<footer class="band end">
+  <p class="last">You don’t have to be great to start.</p>
+  <div class="row"><a class="btn ink" href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0" target="_blank" rel="noopener">Join the WhatsApp community</a><button class="btn line" data-open-booth>Take the mic</button></div>
+  <div class="feet"><span>© 2026 InteractUp</span><a href="https://www.linkedin.com/company/interactup/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/interactup/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/918383848516" target="_blank" rel="noopener">Message the team</a><span class="note">A redesign concept for the Nexus National Hackathon</span></div>
+</footer>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
